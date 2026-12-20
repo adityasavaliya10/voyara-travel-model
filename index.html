@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081925">
+  <meta name="description" content="Voyara is an interactive travel budget and destination comparison project. Explore illustrative trips, compare complete costs, and build a sample itinerary.">
+  <title>Voyara — Find a trip that fits</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="announcement"><span class="announcement-dot"></span> Interactive travel planning concept <span class="announcement-separator">/</span> Estimates are illustrative</div>
+  <header class="header" id="top">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top" aria-label="Voyara home"><span class="logo-symbol">V<span class="logo-star">✦</span></span><span>voyara<span class="logo-period">.</span></span></a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="#planner">Trip planner</a><a href="#explore">Destinations</a><a href="#compare">Compare</a><a href="#about">About</a></nav>
+      <a class="header-cta" href="#planner">Start exploring <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-stars" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> Travel differently</div>
+          <h1>Go further.<br><em>Spend smarter.</em></h1>
+          <p class="hero-description">Every great trip starts with a question: <strong>where can we actually go?</strong> Explore destinations, shape a budget, and compare whole trips in one beautiful place.</p>
+          <div class="hero-actions"><a class="primary-button" href="#planner">Build my trip <span aria-hidden="true">↗</span></a><a class="text-button" href="#compare">See how it works <span aria-hidden="true">↓</span></a></div>
+          <div class="hero-proof"><span class="hero-proof-icon">✦</span><span>Built around your <strong>time, people and budget.</strong></span></div>
+        </div>
+        <div class="hero-stage" aria-label="Animated illustration of a travel route from Surat through India">
+          <div class="stage-orbit orbit-one"></div><div class="stage-orbit orbit-two"></div>
+          <div class="map-grid"></div>
+          <svg class="route-svg" viewBox="0 0 620 550" fill="none" aria-hidden="true">
+            <path class="route-soft" d="M89 397 C132 187 350 70 528 182"/>
+            <path class="route-line" d="M89 397 C132 187 350 70 528 182"/>
+            <circle cx="89" cy="397" r="9" fill="#FFB381"/><circle cx="89" cy="397" r="17" stroke="#FFB381" opacity=".45"/>
+            <circle cx="528" cy="182" r="8" fill="#C5F380"/><circle cx="528" cy="182" r="16" stroke="#C5F380" opacity=".45"/>
+          </svg>
+          <div class="map-land land-one"></div><div class="map-land land-two"></div>
+          <div class="stage-label label-start"><span class="stage-label-dot peach"></span> SURAT</div>
+          <div class="stage-label label-end"><span class="stage-label-dot lime"></span> YOUR NEXT STORY</div>
+          <div class="float-card float-card-main"><div class="float-card-top"><span class="card-pin">✦</span><span>THE POSSIBILITIES</span></div><strong>One budget.<br>Many ways to go.</strong><div class="float-card-bars"><i></i><i></i><i></i></div></div>
+          <div class="float-card float-card-small"><span class="sparkle">✧</span><span><strong>Made for you</strong><small>Trip ideas that actually fit</small></span></div>
+          <div class="plane-marker" aria-hidden="true">✈</div>
+          <div class="stage-caption">THE WORLD IS OPEN <span>↗</span></div>
+        </div>
+      </div>
+      <div class="hero-bottom wrap"><span>01 — DREAM IT</span><span>02 — SHAPE IT</span><span>03 — COMPARE IT</span><span class="hero-scroll">SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="intro section-pad reveal" id="about">
+      <div class="wrap intro-grid"><div><div class="section-kicker">A BETTER QUESTION</div><h2>What if your budget<br><em>opened doors?</em></h2></div><p>Voyara brings the pieces of a trip together. Set what matters to you, discover places that fit, then see the <strong>whole estimated cost</strong> before choosing where to go.</p></div>
+    </section>
+
+    <section class="planner-section section-pad" id="planner">
+      <div class="wrap">
+        <div class="section-heading reveal"><div><div class="section-kicker">YOUR TRIP, YOUR RULES</div><h2>Tell us the essentials.<br><em>We'll explore the options.</em></h2></div><p>Change anything. Every destination and total updates instantly.</p></div>
+        <div class="planner-shell reveal">
+          <form class="planner-form" id="trip-form" autocomplete="off">
+            <div class="planner-header"><span class="form-icon">✦</span><div><span class="overline">YOUR TRAVEL BRIEF</span><h3>Let's make it yours.</h3></div></div>
+            <div class="field-grid">
+              <label class="field"><span>Starting city</span><select id="origin"><option value="Surat">Surat</option><option value="Ahmedabad">Ahmedabad</option><option value="Mumbai">Mumbai</option><option value="Delhi">Delhi</option><option value="Bengaluru">Bengaluru</option></select></label>
+              <label class="field"><span>Travel month</span><select id="month"><option value="0">January</option><option value="1">February</option><option value="2">March</option><option value="3">April</option><option value="4">May</option><option value="5">June</option><option value="6">July</option><option value="7">August</option><option value="8">September</option><option value="9">October</option><option value="10" selected>November</option><option value="11">December</option></select></label>
+              <label class="field"><span>Nights away</span><select id="nights"><option value="2">2 nights</option><option value="3">3 nights</option><option value="4" selected>4 nights</option><option value="5">5 nights</option><option value="6">6 nights</option><option value="7">7 nights</option><option value="10">10 nights</option></select></label>
+              <label class="field"><span>How you'll travel</span><select id="mode"><option value="balanced">Best available option</option><option value="train">Train focused</option><option value="flight">Flight focused</option><option value="road">Road focused</option></select></label>
+              <label class="field"><span>Adults</span><select id="adults"><option value="1">1 adult</option><option value="2" selected>2 adults</option><option value="3">3 adults</option><option value="4">4 adults</option><option value="5">5 adults</option><option value="6">6 adults</option></select></label>
+              <label class="field"><span>Children</span><select id="children"><option value="0" selected>None</option><option value="1">1 child</option><option value="2">2 children</option><option value="3">3 children</option><option value="4">4 children</option></select></label>
+            </div>
+            <div class="budget-field"><div class="budget-title"><label for="budget">Your total budget</label><output id="budget-output" for="budget">₹75,000</output></div><input type="range" min="15000" max="250000" step="5000" value="75000" id="budget"><div class="budget-extremes"><span>₹15,000</span><span>₹2,50,000</span></div></div>
+            <fieldset class="priority-field"><legend>What matters most?</legend><div class="priority-options" id="priority-options"><button type="button" class="active" data-priority="balanced" aria-pressed="true">✦ Balance</button><button type="button" data-priority="value" aria-pressed="false">◈ Save money</button><button type="button" data-priority="comfort" aria-pressed="false">❋ Comfort</button><button type="button" data-priority="adventure" aria-pressed="false">✳ Experiences</button></div></fieldset>
+            <div class="planner-footnote"><span>ⓘ</span> Prototype estimates based on sample data. They are not live fares, hotel quotes, or booking offers.</div>
+          </form>
+          <div class="planner-result">
+            <div class="result-top"><span>YOUR POSSIBILITIES</span><span class="live-indicator"><i></i> UPDATES LIVE</span></div>
+            <div class="result-copy"><span class="result-small">For <span id="result-travellers">2 travellers</span>, <span id="result-nights">4 nights</span></span><h3>There is more than<br><em>one way to go.</em></h3><p>Here are destinations built around your plans, with a complete sample budget for each.</p></div>
+            <div class="result-stat-grid"><div><span>Destinations in reach</span><strong id="result-in-reach">—</strong><small>of 8 places in this demo</small></div><div><span>Starting from</span><strong id="result-lowest">—</strong><small>estimated group total</small></div></div>
+            <div class="result-highlight" id="result-highlight"><span class="tiny-star">✦</span><p>Adjust your preferences to find your match.</p></div>
+            <a class="result-link" href="#explore">Explore your matches <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="explore-section section-pad" id="explore">
+      <div class="wrap">
+        <div class="section-heading reveal"><div><div class="section-kicker">THE SHORTLIST</div><h2>Places worth <em>considering.</em></h2></div><p>Browse the ideas, then choose up to three to compare side by side.</p></div>
+        <div class="explore-tools reveal"><div class="filter-group" role="group" aria-label="Filter destinations"><button type="button" class="filter active" data-filter="all" aria-pressed="true">All places</button><button type="button" class="filter" data-filter="coast" aria-pressed="false">Coast</button><button type="button" class="filter" data-filter="culture" aria-pressed="false">Culture</button><button type="button" class="filter" data-filter="nature" aria-pressed="false">Nature</button></div><label class="search-field"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search destinations" aria-label="Search destinations"></label></div>
+        <div class="destination-grid" id="destination-grid" aria-live="polite"></div>
+        <p class="empty-results" id="empty-results" hidden>No destinations match. Try another search.</p>
+      </div>
+    </section>
+
+    <section class="compare-section section-pad" id="compare">
+      <div class="wrap">
+        <div class="section-heading light reveal"><div><div class="section-kicker">THE BIG DECISION</div><h2>Compare the <em>whole trip.</em></h2></div><p>Cost, time, comfort and experience—together, for your exact travel group.</p></div>
+        <div class="compare-toolbar reveal"><div class="compare-selected" id="compare-selected"></div><button type="button" id="reset-compare" class="clear-button">Reset comparison</button></div>
+        <div class="comparison-wrap reveal"><table class="comparison-table" id="comparison-table"><thead></thead><tbody></tbody></table></div>
+        <div class="compare-insight reveal" id="compare-insight"><span class="insight-symbol">✦</span><div><strong>Your best match</strong><p>Set your preferences to see an explanation.</p></div></div>
+      </div>
+    </section>
+
+    <section class="itinerary-section section-pad" id="itinerary">
+      <div class="wrap itinerary-layout">
+        <div class="itinerary-copy reveal"><div class="section-kicker">MAKE IT REAL</div><h2>See where the<br><em>money goes.</em></h2><p>Pick a destination to explore an estimated cost breakdown and a sample outline of what you could do there.</p><div class="itinerary-controls"><label for="itinerary-destination">Explore a trip</label><select id="itinerary-destination"></select></div><button type="button" class="share-button" id="copy-plan">Copy trip summary <span aria-hidden="true">↗</span></button></div>
+        <div class="trip-sheet reveal"><div class="sheet-head"><span>TRIP SNAPSHOT</span><span class="sheet-stamp">VOYARA / DEMO</span></div><div class="sheet-destination"><span id="sheet-category">COASTAL ESCAPE</span><h3 id="sheet-title">Goa</h3><p id="sheet-subtitle">An easygoing mix of beaches and food.</p></div><div class="sheet-cost"><div><small>ESTIMATED TOTAL</small><strong id="sheet-total">—</strong></div><span id="sheet-fit" class="fit-pill">—</span></div><div class="cost-rail" id="cost-rail" aria-label="Estimated cost categories"></div><div class="legend" id="cost-legend"></div><div class="sample-days"><div class="days-heading"><strong>A few things you could do</strong><span>ILLUSTRATIVE</span></div><div id="sample-day-list"></div></div><div class="sheet-disclaimer">All costs, scores, journey times and activities shown are illustrative demo content. Confirm real prices, conditions and suitability independently before travelling.</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-main"><div><a class="logo footer-logo" href="#top"><span class="logo-symbol">V<span class="logo-star">✦</span></span><span>voyara<span class="logo-period">.</span></span></a><p>Find a trip that fits your life.</p></div><div class="footer-links"><a href="#planner">Plan</a><a href="#explore">Explore</a><a href="#compare">Compare</a><a href="#top">Back to top ↑</a></div></div><div class="wrap footer-bottom"><span>© <span id="year"></span> Voyara · A portfolio project by Aditya Savaliya.</span><span>Concept demo · No purchases or reservations</span></div></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
